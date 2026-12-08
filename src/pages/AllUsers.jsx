@@ -31,11 +31,11 @@ const AllUsers = () => {
      const onDeleteClick = async(id)=>{
         try {
             let apiResponse= await deleteUser(id)
-            if(apiResponse.status===200){
+            if(apiResponse.status==204){
                 toast.success('Deleted User Successfully')
                 getAllUsers()
            }else{
-            toast.error('Failed to Delete User')
+            toast.error('Failed to Delete ')
             }
         } catch (error) {
             console.log(error)
@@ -50,8 +50,9 @@ const AllUsers = () => {
     try {
         let apiResponse = await updateUser(selectedUser.id,selectedUser)
         if(apiResponse.status=== 200){
+        toast.success('User updated successfully')
             handleClose()
-            getAllUsers
+            getAllUsers()
         }else{
             toast.error('something went wrong while editing')
         }
@@ -67,10 +68,10 @@ const AllUsers = () => {
             <div className="max-w-7xl mx-auto">
                 <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-800">
-            All Products
+            All Users
           </h1>
           <p className="text-gray-500 mt-2">
-            Explore and manage your product collection.
+            Explore and manage your Users.
           </p>
 
           <div className="grid grid-cols-3 gap-6">

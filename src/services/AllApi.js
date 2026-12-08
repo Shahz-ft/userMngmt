@@ -14,5 +14,5 @@ export const deleteUser = async(id) => {
 }
 
 export const updateUser = async(id,reqBody) => {
-    return await AxiosConfig('put',`${BASEURL}/users${id}`,reqBody)
+    return await AxiosConfig('put',`${BASEURL}/users/${id}`,reqBody)
 }
